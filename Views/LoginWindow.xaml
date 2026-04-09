@@ -1,0 +1,226 @@
+﻿<Window
+    x:Class="OpticaPro.Views.LoginWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="using:OpticaPro.Views"
+    mc:Ignorable="d"
+    Title="OpticaPro - Iniciar Sesión">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid Background="#FF111111">
+
+        <Image x:Name="BackgroundImage" Stretch="UniformToFill" />
+
+        <Border Width="450" 
+                VerticalAlignment="Center" 
+                HorizontalAlignment="Center"
+                CornerRadius="12"
+                BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}"
+                BorderThickness="1"
+                Padding="40,50,40,50"
+                Margin="0,0,0,50">
+
+            <Border.Background>
+                <AcrylicBrush TintColor="{ThemeResource SystemAltHighColor}" 
+                              TintOpacity="0.90" 
+                              FallbackColor="{ThemeResource ApplicationPageBackgroundThemeBrush}" />
+            </Border.Background>
+
+            <StackPanel Spacing="24">
+
+                <StackPanel Spacing="8" HorizontalAlignment="Center">
+                    <TextBlock x:Name="LblWelcome" 
+                               Text="Bienvenido" 
+                               Style="{ThemeResource TitleTextBlockStyle}" 
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="LblInstruction" 
+                               Text="Seleccione un usuario" 
+                               Style="{ThemeResource BodyTextBlockStyle}" 
+                               Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" 
+                               HorizontalAlignment="Center" 
+                               TextAlignment="Center"/>
+                </StackPanel>
+
+                <TextBlock x:Name="LblError" 
+                           Foreground="#FF6B6B" 
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Center" 
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"/>
+
+                <GridView x:Name="UserSelectionList" 
+                          SelectionMode="None" 
+                          HorizontalAlignment="Center" 
+                          Visibility="Collapsed">
+                    <GridView.Transitions>
+                        <TransitionCollection>
+                            <EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="40" IsStaggeringEnabled="True"/>
+                        </TransitionCollection>
+                    </GridView.Transitions>
+
+                    <GridView.ItemTemplate>
+                        <DataTemplate x:DataType="local:UserDisplayModel">
+                            <Button Background="Transparent" BorderThickness="0" Click="UserItem_Click" Tag="{x:Bind}" Margin="5">
+                                <StackPanel Spacing="10" Width="130" Padding="10">
+                                    <PersonPicture DisplayName="{x:Bind FullName}" ProfilePicture="{x:Bind ProfileImage}" Height="80" Width="80"/>
+
+                                    <TextBlock Text="{x:Bind FullName}" 
+                                               HorizontalAlignment="Center" 
+                                               FontWeight="SemiBold"
+                                               TextWrapping="NoWrap" 
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{x:Bind Role}" 
+                                               FontSize="12" 
+                                               Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" 
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                </GridView>
+
+                <StackPanel x:Name="PanelPassword" Spacing="20" Visibility="Collapsed">
+                    <StackPanel.Transitions>
+                        <TransitionCollection>
+                            <EntranceThemeTransition FromHorizontalOffset="40" FromVerticalOffset="0"/>
+                        </TransitionCollection>
+                    </StackPanel.Transitions>
+
+                    <StackPanel Spacing="12">
+                        <PersonPicture x:Name="SelectedUserPic" Height="100" Width="100" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="SelectedUserName" 
+                                   Style="{ThemeResource SubtitleTextBlockStyle}" 
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <PasswordBox x:Name="TxtLoginPass" 
+                                 PlaceholderText="Contraseña" 
+                                 Width="300" 
+                                 CornerRadius="4"
+                                 HorizontalAlignment="Center" 
+                                 KeyDown="TxtLoginPass_KeyDown"/>
+
+                    <Button Content="Iniciar Sesión" 
+                            Style="{ThemeResource AccentButtonStyle}" 
+                            Width="300" 
+                            CornerRadius="4"
+                            HorizontalAlignment="Center" 
+                            Click="Login_Click"/>
+
+                    <Grid Width="300" HorizontalAlignment="Center" Margin="0,15,0,0">
+                        <HyperlinkButton Content="Cambiar de usuario" 
+                                         HorizontalAlignment="Left" 
+                                         Click="BackToUsers_Click"/>
+                        <HyperlinkButton Content="¿Olvidó su clave?" 
+                                         HorizontalAlignment="Right" 
+                                         Click="ForgotPassword_Click"/>
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel x:Name="PanelLicense" Spacing="16" Visibility="Collapsed">
+                    <StackPanel.Transitions>
+                        <TransitionCollection>
+                            <EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="20"/>
+                        </TransitionCollection>
+                    </StackPanel.Transitions>
+                    <TextBlock Text="🔑 Por favor, ingresa la clave de producto proporcionada por el desarrollador para activar este equipo."
+                               TextWrapping="Wrap"
+                               Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}"
+                               Margin="0,0,0,10"/>
+
+                    <TextBox x:Name="TxtLicense" 
+                             Header="Clave de Producto" 
+                             PlaceholderText="XXXXX-XXXXX-XXXXX-XXXXX" 
+                             FontFamily="Consolas"
+                             CornerRadius="4"/>
+
+                    <Button Content="Validar Licencia" 
+                            Style="{ThemeResource AccentButtonStyle}" 
+                            HorizontalAlignment="Stretch" 
+                            CornerRadius="4"
+                            Click="ValidateLicense_Click"/>
+                </StackPanel>
+
+                <StackPanel x:Name="PanelRegister" Spacing="16" Visibility="Collapsed">
+                    <StackPanel.Transitions>
+                        <TransitionCollection>
+                            <EntranceThemeTransition FromHorizontalOffset="0" FromVerticalOffset="20"/>
+                        </TransitionCollection>
+                    </StackPanel.Transitions>
+                    <TextBox x:Name="TxtBusinessName" 
+                             Header="Nombre de la Óptica" 
+                             PlaceholderText="Ej. Óptica Visión"
+                             CornerRadius="4"/>
+
+                    <TextBox x:Name="TxtRegUser" 
+                             Header="Usuario Administrador" 
+                             PlaceholderText="admin"
+                             CornerRadius="4"/>
+
+                    <PasswordBox x:Name="TxtRegPass" 
+                                 Header="Contraseña Maestra" 
+                                 PlaceholderText="Crea una contraseña segura"
+                                 CornerRadius="4"/>
+
+                    <Button Content="Completar Registro" 
+                            Style="{ThemeResource AccentButtonStyle}" 
+                            HorizontalAlignment="Stretch" 
+                            CornerRadius="4"
+                            Margin="0,10,0,0"
+                            Click="Register_Click"/>
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+
+        <Button VerticalAlignment="Top" 
+                HorizontalAlignment="Right" 
+                Margin="20" 
+                BorderThickness="1" 
+                BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}"
+                ToolTipService.ToolTip="Configuración de fondo"
+                CornerRadius="8"
+                Width="44" Height="44" Padding="0">
+            <Button.Background>
+                <AcrylicBrush TintColor="{ThemeResource SystemAltHighColor}" TintOpacity="0.80" FallbackColor="#80000000" />
+            </Button.Background>
+            <FontIcon Glyph="&#xE713;" FontFamily="Segoe MDL2 Assets" Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}"/>
+
+            <Button.Flyout>
+                <MenuFlyout>
+                    <MenuFlyoutItem Text="Fondo personalizado..." Click="ChangeBackground_Click">
+                        <MenuFlyoutItem.Icon>
+                            <SymbolIcon Symbol="Pictures" />
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+
+                    <MenuFlyoutSubItem Text="Ajuste de imagen">
+                        <MenuFlyoutSubItem.Icon>
+                            <SymbolIcon Symbol="FullScreen" />
+                        </MenuFlyoutSubItem.Icon>
+                        <MenuFlyoutItem Text="Rellenar (Predeterminado)" Tag="UniformToFill" Click="ChangeStretch_Click"/>
+                        <MenuFlyoutItem Text="Ajustar completa" Tag="Uniform" Click="ChangeStretch_Click"/>
+                        <MenuFlyoutItem Text="Estirar" Tag="Fill" Click="ChangeStretch_Click"/>
+                        <MenuFlyoutItem Text="Centrar original" Tag="None" Click="ChangeStretch_Click"/>
+                    </MenuFlyoutSubItem>
+
+                    <MenuFlyoutSeparator />
+
+                    <MenuFlyoutItem Text="Restaurar fondo original" Click="RestoreBackground_Click">
+                        <MenuFlyoutItem.Icon>
+                            <SymbolIcon Symbol="Refresh" />
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                </MenuFlyout>
+            </Button.Flyout>
+        </Button>
+
+    </Grid>
+</Window>

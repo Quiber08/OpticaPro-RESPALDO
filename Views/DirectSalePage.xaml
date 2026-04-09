@@ -1,0 +1,108 @@
+<Page
+    x:Class="OpticaPro.Views.DirectSalePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:OpticaPro.Models"
+    mc:Ignorable="d"
+    NavigationCacheMode="Required"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Venta de Mostrador (Accesorios y Armazones)" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,20" Grid.Row="0"/>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="15" Margin="0,45,0,20">
+            <StackPanel>
+                <TextBlock Text="Buscar Producto (Código o Nombre):" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                    <TextBox x:Name="txtSearchProduct" Width="300" KeyDown="txtSearchProduct_KeyDown" PlaceholderText="Ej. ESTUCHE01"/>
+                    <Button Click="BtnSearchInventory_Click" ToolTipService.ToolTip="Abrir buscador avanzado de inventario" Height="32">
+                        <FontIcon Glyph="&#xE1A3;" FontSize="14"/>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Cantidad:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <NumberBox x:Name="nbQuantity" Width="120" Value="1" Minimum="1" SpinButtonPlacementMode="Inline"/>
+            </StackPanel>
+            <Button Content="Agregar al Carrito" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Bottom" Height="32" Click="BtnAdd_Click"/>
+        </StackPanel>
+
+        <ListView Grid.Row="1" x:Name="lvCart" ItemsSource="{x:Bind CartItems, Mode=OneWay}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="4">
+            <ListView.HeaderTemplate>
+                <DataTemplate>
+                    <Grid Padding="12" Background="{ThemeResource LayerFillColorDefaultBrush}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Código" FontWeight="Bold"/>
+                        <TextBlock Grid.Column="1" Text="Descripción" FontWeight="Bold"/>
+                        <TextBlock Grid.Column="2" Text="Cantidad" FontWeight="Bold" TextAlignment="Center"/>
+                        <TextBlock Grid.Column="3" Text="Precio Unit." FontWeight="Bold" TextAlignment="Right"/>
+                        <TextBlock Grid.Column="4" Text="Subtotal" FontWeight="Bold" TextAlignment="Right"/>
+                    </Grid>
+                </DataTemplate>
+            </ListView.HeaderTemplate>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="models:CartItem">
+                    <Grid Padding="12,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{x:Bind Code}" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="{x:Bind Name}" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="2" Text="{x:Bind Quantity, Mode=OneWay}" VerticalAlignment="Center" TextAlignment="Center"/>
+                        <TextBlock Grid.Column="3" Text="{x:Bind FormattedUnitPrice}" VerticalAlignment="Center" TextAlignment="Right"/>
+                        <TextBlock Grid.Column="4" Text="{x:Bind FormattedSubTotal, Mode=OneWay}" VerticalAlignment="Center" TextAlignment="Right"/>
+
+                        <Button Grid.Column="5" Content="✕" Background="Transparent" Foreground="Red" BorderThickness="0" Click="BtnRemoveItem_Click" Tag="{x:Bind ProductId}" HorizontalAlignment="Center" ToolTipService.ToolTip="Eliminar del carrito"/>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <Border Grid.Row="2" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,20,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="Forma de Pago:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="CmbPaymentMethod" Width="200" SelectedIndex="0">
+                        <ComboBoxItem Content="Efectivo" />
+                        <ComboBoxItem Content="Transferencia" />
+                        <ComboBoxItem Content="Tarjeta de Crédito" />
+                        <ComboBoxItem Content="Tarjeta de Débito" />
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="24">
+                    <TextBlock Text="Total a Pagar:" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="txtTotal" Text="$0.00" FontSize="26" FontWeight="Bold" Foreground="{ThemeResource SystemFillColorSuccessBrush}" VerticalAlignment="Center"/>
+
+                    <Button Content="Generar Nota de Venta" Width="200" Height="45" Background="#0078D7" Foreground="White" Click="BtnCheckoutAndPdf_Click"/>
+                    <Button Content="Solo Cobrar" Width="140" Height="45" Style="{StaticResource AccentButtonStyle}" Click="BtnCheckout_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
